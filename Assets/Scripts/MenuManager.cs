@@ -5,7 +5,6 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using Unity.VisualScripting;
 
 public class menuScreenManager : MonoBehaviour
 {
@@ -20,15 +19,15 @@ public class menuScreenManager : MonoBehaviour
     public GameObject pauseScreen;
     public Slider progressBar;
     public TMP_Text progressText;
+    public Button backwardBtn;
+    public Button forwardBtn;
+    public Button jumpBtn;
     public Button startButton;
     public Button quitButton;
     public Button next;
     public Button retry;
     public Button back;
     public Button menuBtn;
-    public Button backwardBtn;
-    public Button forwardBtn;
-    public Button jumpBtn;
     public Button pause;
     public Button resume;
     public List<Button> levels;
@@ -80,11 +79,6 @@ public class menuScreenManager : MonoBehaviour
         back.onClick.AddListener(Back);
         pause.onClick.AddListener(PauseGame);
         resume.onClick.AddListener(Resume);
-        
-
-        AddPointerEvents(forwardBtn, Forward, Stoping);
-        AddPointerEvents(backwardBtn, Backward, Stoping);
-
 
         foreach (Button level in levels)
         {
@@ -210,8 +204,6 @@ public class menuScreenManager : MonoBehaviour
             }
             yield return null;
         }
-
-        jumpBtn.onClick.AddListener(Character_Movement.instance.IsJump);
     }
 
     public void StartHearts()
@@ -234,7 +226,7 @@ public class menuScreenManager : MonoBehaviour
         hearts[lives].GetComponent<Image>().sprite = emptyHeartImage;
     }
 
-    private void AddPointerEvents(Button btn, System.Action onDown, System.Action onUp)
+    public void AddPointerEvents(Button btn, System.Action onDown, System.Action onUp)
     {
         EventTrigger trigger = btn.gameObject.AddComponent<EventTrigger>();
 

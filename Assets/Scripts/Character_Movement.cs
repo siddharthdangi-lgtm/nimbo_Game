@@ -23,6 +23,7 @@ public class Character_Movement : MonoBehaviour
     public string finishScreenTag;
     public string fallTag;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -30,9 +31,14 @@ public class Character_Movement : MonoBehaviour
         saver = new Data_Saver();
         isOver = false;
         isMove = true;
+        isGrounded = true;
         groundCheckRadius = 0.2f;
         menuScreenManager.instance.direction = 0;
-        
+
+        menuScreenManager.instance.AddPointerEvents(menuScreenManager.instance.forwardBtn, menuScreenManager.instance.Forward, menuScreenManager.instance.Stoping);
+        menuScreenManager.instance.AddPointerEvents(menuScreenManager.instance.backwardBtn, menuScreenManager.instance.Backward, menuScreenManager.instance.Stoping);
+        menuScreenManager.instance.jumpBtn.onClick.AddListener(instance.IsJump);
+
 
     }
     void Update()
@@ -59,6 +65,7 @@ public class Character_Movement : MonoBehaviour
     {
         if (instance.isGrounded)
         {
+            Debug.Log("Jump");
             rb.AddForce(new Vector2(rb.linearVelocityX, jump_height));
             instance.isGrounded = false;
             animator.SetBool("isJumping", !instance.isGrounded);
